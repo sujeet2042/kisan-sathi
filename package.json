@@ -1,0 +1,14 @@
+
+{
+  "name": "kisan-sathi",
+  "version": "1.0.0",
+  "description": "Voice-first AI farming assistant for India",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "openai": "^5.0.0"
+  }
+}
