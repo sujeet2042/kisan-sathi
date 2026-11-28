@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b3a">
+<title>Kisan Sathi | Voice Farming Assistant</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="leaf">🌱</span><div><b>Kisan Sathi</b><small>Voice-first farming assistant</small></div></div>
+  <select id="language" aria-label="Choose language"><option value="hi-IN">हिन्दी</option><option value="en-IN">English</option></select>
+</header>
+<main>
+<section class="hero">
+  <div class="tag">FARMING HELP, BY VOICE</div>
+  <h1 id="welcome">नमस्ते किसान जी!</h1>
+  <p id="intro">अपनी फसल या खेती से जुड़ा सवाल बोलिए।</p>
+  <button id="mic" class="mic" aria-label="Start voice input"><span>🎙️</span><b id="micText">बोलने के लिए दबाएँ</b></button>
+  <p id="status" class="status" aria-live="polite">माइक दबाकर अपना सवाल पूछें।</p>
+  <div class="or">या नीचे अपना सवाल लिखें</div>
+  <form id="askForm"><input id="question" placeholder="उदाहरण: गेहूँ के पत्ते पीले हो रहे हैं..." autocomplete="off"><button type="submit">पूछें</button></form>
+  <div class="quick">
+    <button data-q-hi="मेरी फसल के पत्ते पीले हो रहे हैं" data-q-en="My crop leaves are turning yellow">🍃 पत्ते पीले हैं</button>
+    <button data-q-hi="सिंचाई कब करनी चाहिए?" data-q-en="When should I irrigate?">💧 सिंचाई</button>
+    <button data-q-hi="कीट लग गए हैं, क्या करूँ?" data-q-en="My crop has pests, what should I do?">🐛 कीट की समस्या</button>
+  </div>
+</section>
+<section class="panel">
+  <div class="panelhead"><h2>बातचीत / Conversation</h2><button id="clear" class="textbtn">Clear</button></div>
+  <div id="chat" class="chat" aria-live="polite"><div class="empty">आपका सवाल और Kisan Sathi का जवाब यहाँ दिखाई देगा।</div></div>
+</section>
+<section class="notice"><b>महत्वपूर्ण सूचना</b><p>यह शुरुआती डेमो सामान्य जानकारी देता है, पक्की बीमारी की पहचान या कीटनाशक की खुराक नहीं। गंभीर समस्या में स्थानीय कृषि विशेषज्ञ या कृषि विज्ञान केंद्र से सलाह लें। लाइव मौसम और खेत-विशेष सलाह अभी इस डेमो में कनेक्ट नहीं हैं।</p></section>
+<footer>Made for Indian farmers · Demo prototype</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
