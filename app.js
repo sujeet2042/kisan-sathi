@@ -1,3 +1,4 @@
+const API_URL = "https://kisan-sathi-6wn6.onrender.com";
 const $=id=>document.getElementById(id);
 const lang=$("language"), mic=$("mic"), status=$("status"), chat=$("chat");
 let recognition=null, listening=false;
@@ -8,6 +9,23 @@ const copy={
 function setLanguageUI(){let c=copy[lang.value];$("welcome").textContent=c.welcome;$("intro").textContent=c.intro;$("micText").textContent=c.mic;status.textContent=c.ready;$("question").placeholder=lang.value==="hi-IN"?"उदाहरण: गेहूँ के पत्ते पीले हो रहे हैं...":"Example: My wheat leaves are turning yellow...";document.documentElement.lang=lang.value==="hi-IN"?"hi":"en"}
 lang.addEventListener("change",setLanguageUI);setLanguageUI();
 function addBubble(type,label,text){let empty=chat.querySelector(".empty");if(empty)empty.remove();let d=document.createElement("div");d.className="bubble "+type;let s=document.createElement("small");s.textContent=label;let p=document.createElement("div");p.textContent=text;d.append(s,p);chat.append(d);chat.scrollTop=chat.scrollHeight}
+async function askKisanSathi(question) {
+  const response = await fetch(`${API_URL}/api/ask`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ question })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed");
+  }
+
+  return data.answer;
+}
 function answerFor(q){
  let x=q.toLowerCase(),hi=lang.value==="hi-IN";
  if(/पीले|yellow|पत्ता|leaves|leaf/.test(x)) return hi?
